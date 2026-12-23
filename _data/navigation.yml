@@ -21,14 +21,14 @@ main:
   - title: "Research ="
     url: /research/    
     children: 
-      - title: "CV"
-        url: /cv/
-      - title: "CV"
-        url: /cv/
-      - title: "CV"
-        url: /cv/
-      - title: "CV"
-        url: /cv/
+      - title: "Publication List"
+        url: /publications/
+      - title: "Mapping water for elephants in KAZA"
+        url: /water/
+      - title: "Simulating African elephant movements"
+        url: /ele-abm/
+      - title: "A mathematical dive into metapopulations"
+        url: /allee/
 
   - title: "Teaching & Outreach ="
     url: /teaching/    

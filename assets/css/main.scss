@@ -108,3 +108,98 @@
   margin-left: 0 !important;
   font-weight: 400 !important;
 }
+
+
+/* Compact publication list */
+.publication-entry {
+  margin: 0 0 0.85rem 0;
+  padding: 0 0 0.7rem 0;
+  border-bottom: 1px solid rgba(100, 100, 100, 0.18);
+}
+
+/* Publication title */
+.publication-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+/* Authors, year, and journal */
+.publication-details {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  margin-bottom: 0.1rem;
+}
+
+/* DOI hyperlink */
+.publication-doi {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.publication-doi a {
+  text-decoration: none;
+}
+
+.publication-doi a:hover {
+  text-decoration: underline;
+}
+
+/* Accepted / Submitted status */
+.publication-status {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.15rem 0.45rem;
+  margin-left: 0.35rem;
+  border-radius: 4px;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: #5a3a12;
+  background-color: #f4dfae;
+  border: none;
+}
+
+/* Accepted: subtle green */
+.publication-status.status-accepted {
+  background-color: #dcebd8;
+  color: #285c38;
+}
+
+/* Submitted: subtle amber */
+.publication-status.status-submitted {
+  background-color: #f6e4bc;
+  color: #79500d;
+}
+
+/* Publication titles */
+.publication-entry h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Author lists */
+.publication-entry .publication-authors {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+/* Publication year headings */
+.publication-year {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(100, 100, 100, 0.3);
+}
+
+/* Reduce spacing after each publication */
+.publication-entry {
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.5rem;
+}
