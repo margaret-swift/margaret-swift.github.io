@@ -1,5 +1,5 @@
 ---
-permalink: /about
+permalink: /about/
 title: "About Maggie"
 author_profile: true
 
