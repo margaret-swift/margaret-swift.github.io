@@ -36,3 +36,75 @@
     "layout/archive",
     "layout/sidebar"
 ;
+
+/* Dropdown parent */
+.masthead__menu-item.has-dropdown {
+  position: relative;
+}
+
+/* Dropdown container */
+.masthead__submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  margin: 0;
+  padding: 0.4rem 0;
+  list-style: none;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+/* Stack submenu items vertically */
+.masthead__submenu li {
+  display: block !important;
+  float: none !important;
+  width: 100%;
+}
+
+.masthead__submenu li a {
+  display: block;
+  padding: 0.6rem 1rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Open on desktop hover or keyboard focus */
+@media (hover: hover) and (pointer: fine) {
+  .masthead__menu-item.has-dropdown:hover > .masthead__submenu {
+    display: block;
+  }
+}
+
+/* Open when explicitly toggled */
+.masthead__menu-item.has-dropdown.is-open > .masthead__submenu {
+  display: block;
+}
+
+/* Make all submenu links the same weight */
+.masthead__submenu li a,
+.masthead__submenu li:first-child a,
+.masthead__submenu li a.active {
+  font-weight: 400 !important;
+}
+
+/* Remove submenu indentation */
+.masthead__submenu {
+  padding-left: 0 !important;
+}
+
+.masthead__submenu li,
+.masthead__submenu li:first-child {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.masthead__submenu li a,
+.masthead__submenu li:first-child a {
+  display: block;
+  padding: 0.6rem 1rem !important;
+  margin-left: 0 !important;
+  font-weight: 400 !important;
+}

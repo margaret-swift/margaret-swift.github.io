@@ -19,54 +19,51 @@ main:
     url: /research/    
     children: 
       - title: "CV"
-      url: /cv/
+        url: /cv/
       - title: "CV"
-      url: /cv/
+        url: /cv/
       - title: "CV"
-      url: /cv/
+        url: /cv/
       - title: "CV"
-      url: /cv/
+        url: /cv/
 
   - title: "Teaching & Outreach"
     url: /teaching/    
     children:
-      - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
+      - title: "Media"
+        url: /cv/
+      - title: "Scientific Talks"
+        url: /cv/
+      - title: "Teaching statement"
+        url: /cv/
+      - title: "Mentorship Toolkit"
+        url: /cv/
       
     
   - title: "Perspectives"
     url: /perspectives/
     children:
+      - title: "Decolonication"
+        url: /cv/
+      - title: "Writing"
+        url: /cv/
       - title: "CV"
-      url: /cv/
+        url: /cv/
       - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
+        url: /cv/
 
   - title: "Art"
     url: /art/
     children:
-      - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
-      - title: "CV"
-      url: /cv/
-      
-      
-  - title: "Blog"
-    url: /blog/
-
+      - title: "Support small artists"
+        url: /small-artists/
+      # - title: "Short Stories"
+      #   url: /short-stories/
+      # - title: "Poetry"
+      #   url: /poetry/
+      # - title: "Nature Photography"
+      #   url: /photography/
+      # - title: "Portraits"
+      #   url: /portraits/
   - title: "Contact"
     url: /contact/
