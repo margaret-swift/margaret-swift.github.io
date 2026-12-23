@@ -16,7 +16,7 @@ HEADERS = {
 
 def fetch_json(url):
     request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with urllib.request.urlopen(request, timeout=8) as response:
         return json.load(response)
 
 
@@ -52,6 +52,21 @@ def crossref_metadata(doi):
         print(f"Crossref unavailable for {doi}: {exc}")
         return {}
 
+def datacite_metadata(doi):
+    """Retrieve DataCite metadata without stopping the publication update."""
+    if not doi:
+        return {}
+
+    try:
+        url = (
+            "https://api.datacite.org/dois/"
+            + urllib.parse.quote(doi, safe="")
+        )
+        return fetch_json(url)["data"]["attributes"]
+
+    except Exception as exc:
+        print(f"DataCite unavailable for {doi}: {exc}")
+        return {}
 
 def author_list(metadata):
     authors = []
@@ -76,13 +91,19 @@ def format_authors(authors):
     names = [a.strip() for a in authors.split(",") if a.strip()]
 
     def is_maggie(name):
-        lower = name.lower().replace(".", "")
-        return (
-            "swift" in lower.split()
-            and any(x in lower.split() for x in
-                    ["margaret", "maggie", "m"])
+        normalized = re.sub(
+            r"[^a-z ]", " ",
+            name.lower()
         )
+        words = normalized.split()
 
+        return (
+            "swift" in words
+            and any(
+                x in words
+                for x in ["margaret", "maggie", "m"]
+            )
+        )
     def display(name, abbreviated=False):
         if is_maggie(name):
             label = "M. Swift" if abbreviated else name
@@ -109,7 +130,36 @@ def format_authors(authors):
     result.append(display(last))
     return ", ".join(result)
 
+def datacite_authors(metadata):
+    """Extract creator names from DataCite metadata."""
+    authors = []
 
+    for creator in metadata.get("creators", []):
+        name = creator.get("name", "")
+
+        if not name:
+            given = creator.get("givenName", "")
+            family = creator.get("familyName", "")
+            name = " ".join(filter(None, [given, family]))
+
+        if name:
+            authors.append(name.strip())
+
+    return ", ".join(authors)
+
+def datacite_journal(metadata):
+    """Extract journal or publication name from DataCite metadata."""
+
+    container = metadata.get("container") or {}
+
+    if container.get("title"):
+        return container["title"]
+
+    # Fallback for records without container metadata
+    return metadata.get("publisher", "")
+
+
+# ####################################################################################
 def main():
     url = f"https://pub.orcid.org/v3.0/{ORCID}/works"
     data = fetch_json(url)
@@ -137,6 +187,11 @@ def main():
         seen.add(key)
 
         metadata = crossref_metadata(doi)
+        datacite = {}
+
+        if doi and not metadata:
+            datacite = datacite_metadata(doi)
+        
         year = get_year(work)
 
         if not year:
@@ -147,10 +202,21 @@ def main():
         journal = metadata.get("container-title", [])
 
         journal_name = (
-            journal[0]
-            if journal
-            else text_value(work.get("journal-title"))
+            (journal[0] if journal else "")
+            or datacite_journal(datacite)
+            or text_value(work.get("journal-title"))
         )
+
+        # Manually correct journal names for incomplete DOI metadata
+        journal_overrides = {
+            "10.60692/kh49d-whv50": "Nature Communications",
+        }
+
+        for prefix, journal_override in journal_overrides.items():
+            if doi.lower().strip().startswith(prefix.lower()):
+                journal_name = journal_override
+                break
+
         # Manual publication annotations
         status_by_title = {
             "Mapping small-scale ephemeral surface water to inform transfrontier conservation planning in southern Africa": "Accepted",
@@ -167,13 +233,18 @@ def main():
 
         publications.append({
             "title": title,
-            "authors": author_list(metadata),
+            "authors": (
+                author_list(metadata)
+                or datacite_authors(datacite)),
             "year": year,
-            "journal": journal[0] if journal else "",
+            "journal": journal_name,            
             "doi": doi,
             "status": status,
             "featured": featured,
-            "authors_display": format_authors(author_list(metadata)),
+            "authors_display": format_authors(
+                author_list(metadata)
+                or datacite_authors(datacite)
+            ),            
             "url": f"https://doi.org/{doi}" if doi else (
                 work.get("url", {}).get("value", "")
                 if work.get("url") else ""
@@ -193,6 +264,6 @@ def main():
 
     print(f"Generated {len(publications)} publications")
 
-
+########################################################################################
 if __name__ == "__main__":
     main()
