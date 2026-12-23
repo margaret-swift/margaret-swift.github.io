@@ -15,7 +15,7 @@ main:
   - title: "CV"
     url: /cv/
 
-  - title: "Research"
+  - title: "Research ="
     url: /research/    
     children: 
       - title: "CV"
@@ -27,7 +27,7 @@ main:
       - title: "CV"
         url: /cv/
 
-  - title: "Teaching & Outreach"
+  - title: "Teaching & Outreach ="
     url: /teaching/    
     children:
       - title: "Media"
@@ -40,30 +40,37 @@ main:
         url: /cv/
       
     
-  - title: "Perspectives"
+  - title: "Perspectives ="
     url: /perspectives/
     children:
-      - title: "Decolonication"
-        url: /cv/
-      - title: "Writing"
-        url: /cv/
-      - title: "CV"
-        url: /cv/
-      - title: "CV"
-        url: /cv/
+      - title: "Scientific AI Policy"
+        url: /science-ai/
+      - title: "Decolonizing Ecology"
+        url: /decolonization/
+      - title: "Those who made me"
+        url: /acknowledgements/
+      - title: "Donating well"
+        url: /donating-well/
+      - title: "NSF GRFP advice"
+        url: /nsf-grfp/
+      - title: "asexuality, imposter syndrome, and belonging"
+        url: /asexuality/
+      - title: "reading lists"
+        url: /reading-lists/
 
-  - title: "Art"
+  - title: "Art ="
     url: /art/
     children:
       - title: "Support small artists"
         url: /small-artists/
-      # - title: "Short Stories"
-      #   url: /short-stories/
-      # - title: "Poetry"
-      #   url: /poetry/
+      - title: "Short Fiction"
+        url: /short-fiction/
+      - title: "Poetry"
+        url: /poetry/
       # - title: "Nature Photography"
       #   url: /photography/
       # - title: "Portraits"
       #   url: /portraits/
+  
   - title: "Contact"
     url: /contact/
