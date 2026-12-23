@@ -14,15 +14,23 @@
                 </a>
 
                 {% if link.children %}
-                  <ul class="masthead__submenu">
-                    {% for child in link.children %}
-                      <li>
-                        <a href="{{ child.url | relative_url }}">
-                          {{ child.title }}
-                        </a>
-                      </li>
-                    {% endfor %}
-                  </ul>
+                <button
+                  type="button"
+                  class="masthead__dropdown-toggle"
+                  aria-expanded="false"
+                  aria-label="Toggle {{ link.title | escape }} submenu">
+                  &#9662;
+                </button>
+
+                <ul class="masthead__submenu">
+                  {% for child in link.children %}
+                  <li>
+                    <a href="{{ child.url | relative_url }}">
+                      {{ child.title }}
+                    </a>
+                  </li>
+                  {% endfor %}
+                </ul>
                 {% endif %}
               </li>
             {% endfor %}

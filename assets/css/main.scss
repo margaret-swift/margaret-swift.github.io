@@ -37,6 +37,8 @@
     "layout/sidebar"
 ;
 
+
+/* NAVIGATION ITEMS ============================================================================== */
 /* Dropdown parent */
 .masthead__menu-item.has-dropdown {
   position: relative;
@@ -83,6 +85,46 @@
   display: block;
 }
 
+/* Make the dropdown toggle easy to tap */
+.masthead__dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0.3rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Show submenu when toggled */
+.masthead__menu-item.has-dropdown.is-open > .masthead__submenu {
+  display: block !important;
+}
+
+/* Mobile / touch devices */
+@media (hover: none), (pointer: coarse) {
+  .masthead__menu-item.has-dropdown {
+    position: relative;
+  }
+
+  .masthead__submenu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    box-shadow: none;
+    padding-left: 0.75rem;
+  }
+
+  .masthead__dropdown-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* Make all submenu links the same weight */
 .masthead__submenu li a,
 .masthead__submenu li:first-child a,
@@ -109,6 +151,25 @@
   font-weight: 400 !important;
 }
 
+
+/* Hide dropdown arrows on desktop */
+@media (hover: hover) and (pointer: fine) {
+  .masthead__dropdown-toggle {
+    display: none !important;
+  }
+}
+
+/* Show dropdown arrows on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .masthead__dropdown-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* PUBLICATION ITEMS ============================================================================== */
 
 /* Compact publication list */
 .publication-entry {
