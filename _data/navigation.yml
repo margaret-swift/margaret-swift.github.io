@@ -17,12 +17,56 @@ main:
 
   - title: "Research"
     url: /research/    
+    children: 
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
 
   - title: "Teaching & Outreach"
     url: /teaching/    
+    children:
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      
     
   - title: "Perspectives"
     url: /perspectives/
-    
+    children:
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+
+  - title: "Art"
+    url: /art/
+    children:
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      - title: "CV"
+      url: /cv/
+      
+      
+  - title: "Blog"
+    url: /blog/
+
   - title: "Contact"
     url: /contact/
