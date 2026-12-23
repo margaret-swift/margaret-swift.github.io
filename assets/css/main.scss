@@ -169,6 +169,50 @@
     min-height: 44px;
   }
 }
+
+/* Desktop: no dropdown toggle */
+@media (hover: hover) and (pointer: fine) {
+  .masthead__dropdown-toggle {
+    display: none !important;
+  }
+}
+
+/* Mobile: subtle equals-sign button */
+@media (hover: none), (pointer: coarse) {
+  .masthead__dropdown-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-height: 44px;
+    margin-left: 0.35rem;
+    padding: 0;
+    border: 1px solid rgba(100, 100, 100, 0.15);
+    border-radius: 5px;
+    background: rgba(120, 120, 120, 0.12);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .masthead__dropdown-toggle span {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .masthead__menu-item.has-dropdown.is-open > .masthead__submenu {
+    display: block !important;
+  }
+
+  .masthead__submenu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+  }
+}
+
+
+
 /* PUBLICATION ITEMS ============================================================================== */
 
 /* Compact publication list */

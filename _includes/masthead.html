@@ -19,9 +19,8 @@
                   class="masthead__dropdown-toggle"
                   aria-expanded="false"
                   aria-label="Toggle {{ link.title | escape }} submenu">
-                  &#9662;
+                  <span aria-hidden="true">=</span>
                 </button>
-
                 <ul class="masthead__submenu">
                   {% for child in link.children %}
                   <li>
