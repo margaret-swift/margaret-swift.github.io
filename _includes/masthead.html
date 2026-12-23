@@ -10,7 +10,7 @@
             {% for link in site.data.navigation.main %}
               <li class="masthead__menu-item{% if link.children %} has-dropdown{% endif %}">
                 <a href="{{ link.url | relative_url }}">
-                  {{ link.title }}
+                  {{ link.title }}{% if link.children %} ={% endif %}
                 </a>
 
                 {% if link.children %}

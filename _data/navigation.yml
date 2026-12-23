@@ -18,7 +18,7 @@ main:
   - title: "CV"
     url: /cv/
 
-  - title: "Research ="
+  - title: "Research"
     url: /research/    
     children: 
       - title: "Publication List"
@@ -30,7 +30,7 @@ main:
       - title: "A mathematical dive into metapopulations"
         url: /allee/
 
-  - title: "Teaching & Outreach ="
+  - title: "Teaching & Outreach"
     url: /teaching/    
     children:
       - title: "Media"
@@ -43,7 +43,7 @@ main:
         url: /cv/
       
     
-  - title: "Perspectives ="
+  - title: "Perspectives"
     url: /perspectives/
     children:
       - title: "Scientific AI Policy"
@@ -61,7 +61,7 @@ main:
       - title: "reading lists"
         url: /reading-lists/
 
-  - title: "Art ="
+  - title: "Art"
     url: /art/
     children:
       - title: "Support small artists"
