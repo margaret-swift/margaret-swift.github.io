@@ -2,9 +2,7 @@
 permalink: /about
 title: "About Maggie"
 author_profile: true
-redirect_from: 
-  - /about/
-  - /about.html
+
 ---
 
 # About
