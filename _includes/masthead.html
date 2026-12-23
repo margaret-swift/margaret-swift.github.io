@@ -2,7 +2,9 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
+
+      <!-- DESKTOP NAVIGATION -->
+      <nav id="site-nav" class="greedy-nav" aria-label="Main navigation">
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
             <a href="{{ base_path }}/">{{ site.title }}</a>
@@ -40,6 +42,40 @@
         <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
         <ul class="hidden-links hidden"></ul>
       </nav>
+
+      <!-- MOBILE NAVIGATION -->
+      {% raw %}
+      <nav class="mobile-site-nav" aria-label="Mobile navigation">
+        <details>
+          <summary>Menu <span aria-hidden="true">☰</span></summary>
+          <ul>
+            {% for link in site.data.navigation.main %}
+            <li>
+              {% if link.children %}
+              <details>
+                <summary>{{ link.title | escape }}</summary>
+                <ul>
+                  <li>{{ link.url | relative_url }}Overview</a></li>
+                  {% for child in link.children %}
+                  <li>
+                    {{ child.url | relative_url }}
+                      {{ child.title }}
+                    </a>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </details>
+              {% else %}
+              {{ link.url | relative_url }}
+                {{ link.title }}
+              </a>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+      </nav>
+      {% endraw %}
     </div>
   </div>
 </div>
